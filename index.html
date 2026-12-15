@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebastián Parra | Portafolio</title>
+<meta name="description" content="Portafolio de Sebastián Parra, estudiante de Ingeniería de Software en la UDLA (Quito). Proyectos de desarrollo web, datos y videojuegos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --niebla:#E6EBE7;
+  --paramo:#1D2B26;
+  --musgo:#56705F;
+  --liquen:#A9BBB0;
+  --ocre:#B07A12;
+  --blanco:#F6F8F6;
+  --display:"Archivo",system-ui,sans-serif;
+  --texto:"Source Serif 4",Georgia,serif;
+  --ancho:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--niebla);color:var(--paramo);font-family:var(--texto);font-size:1.125rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ocre);outline-offset:3px;border-radius:2px}
+.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+
+/* ---------- Portada con mapa topográfico ---------- */
+.portada{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--liquen)}
+.mapa{position:absolute;inset:0;width:100%;height:100%}
+.mapa::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--niebla) 0%,rgba(230,235,231,.85) 38%,rgba(230,235,231,0) 62%)}
+.mapa svg{position:absolute;right:-6vw;top:-4vh;width:min(1100px,110vw);height:auto}
+.mapa path{fill:none;stroke:var(--liquen);stroke-width:1;vector-effect:non-scaling-stroke}
+.mapa path.i{stroke:var(--musgo);stroke-width:1.6;opacity:.55}
+.cumbre circle{fill:var(--ocre)}
+.cumbre text{font-family:var(--display);font-size:15px;font-weight:600;font-stretch:90%;fill:var(--paramo)}
+.cumbre line{stroke:var(--paramo);stroke-width:1}
+.portada .envoltura{position:relative;width:100%;padding-bottom:clamp(48px,9vh,96px)}
+.nombre{font-family:var(--display);font-weight:850;font-stretch:125%;font-size:clamp(3.2rem,11vw,9.5rem);line-height:.86;letter-spacing:-.02em}
+.nombre span{display:block}
+.nombre span+span{font-stretch:62%;font-weight:300;letter-spacing:0}
+.bajada{max-width:34em;margin-top:clamp(24px,4vh,40px);font-size:clamp(1.1rem,1.6vw,1.3rem)}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px;font-family:var(--display);font-weight:600;font-stretch:100%}
+.acciones a{text-decoration:none;padding-bottom:3px;border-bottom:2px solid var(--ocre)}
+.acciones a.principal{background:var(--paramo);color:var(--blanco);border:0;padding:12px 22px;border-radius:2px}
+.acciones a:hover{color:var(--ocre)}
+.acciones a.principal:hover{background:var(--ocre);color:var(--paramo)}
+
+/* ---------- Secciones ---------- */
+section{padding:clamp(72px,12vh,128px) 0}
+h2{font-family:var(--display);font-weight:300;font-stretch:62%;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;letter-spacing:0;margin-bottom:clamp(32px,5vh,56px)}
+h3{font-family:var(--display);font-weight:750;font-stretch:100%;font-size:1.5rem;line-height:1.15}
+.stack{font-family:var(--display);font-stretch:85%;font-size:.95rem;color:var(--musgo)}
+.enlaces{display:flex;gap:20px;font-family:var(--display);font-weight:600;font-size:.98rem}
+.enlaces a{text-decoration:none;border-bottom:2px solid var(--ocre);padding-bottom:1px}
+.enlaces a:hover{color:var(--ocre)}
+
+/* Proyecto principal */
+.principal-proy{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:clamp(64px,10vh,112px)}
+.principal-proy h3{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:850;font-stretch:118%;margin-bottom:6px}
+.principal-proy .estado{font-family:var(--display);font-stretch:90%;font-size:.95rem;color:var(--musgo);margin-bottom:18px}
+.principal-proy p+p{margin-top:14px}
+.principal-proy .enlaces{margin-top:24px}
+.captura{position:relative;background:var(--blanco);border:1px solid var(--liquen);padding:10px;border-radius:3px}
+.captura img{display:block;width:100%;height:auto;border-radius:2px}
+.captura figcaption{font-family:var(--display);font-stretch:88%;font-size:.85rem;color:var(--musgo);padding:10px 4px 2px}
+
+/* Otros proyectos: filas como curvas de nivel */
+.lista{list-style:none;border-top:1px solid var(--paramo)}
+.lista li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:12px 32px;padding:28px 0;border-bottom:1px solid var(--liquen);align-items:baseline}
+.lista p{max-width:36em}
+.lista .lado{display:flex;flex-direction:column;gap:10px}
+
+/* Sobre mí */
+.sobre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,80px)}
+.sobre p+p{margin-top:16px}
+.herr{border-left:2px solid var(--ocre);padding-left:24px}
+.herr dt{font-family:var(--display);font-weight:700;font-stretch:100%;font-size:1rem;margin-top:18px}
+.herr dt:first-child{margin-top:0}
+.herr dd{font-size:1.02rem;color:var(--paramo)}
+
+/* Contacto */
+.contacto{background:var(--paramo);color:var(--blanco)}
+.contacto h2{color:var(--blanco)}
+.correo{display:inline-block;font-family:var(--display);font-weight:800;font-stretch:110%;font-size:clamp(1.5rem,4.6vw,3.4rem);line-height:1.05;text-decoration:none;border-bottom:3px solid var(--ocre);word-break:break-word}
+.correo:hover{color:#E5B85A}
+.otros{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:40px;font-family:var(--display);font-weight:600}
+.otros a{text-decoration:none;border-bottom:1px solid var(--liquen)}
+.otros a:hover{color:#E5B85A;border-color:#E5B85A}
+.contacto .nota{margin-top:56px;color:var(--liquen);font-size:.95rem}
+.contacto a:focus-visible{outline-color:#E5B85A}
+
+/* Animación única: las curvas de nivel se dibujan al cargar */
+@media (prefers-reduced-motion:no-preference){
+  .mapa path{stroke-dasharray:2400;stroke-dashoffset:2400;animation:trazo 2.6s cubic-bezier(.3,.6,.2,1) forwards}
+  .cumbre{opacity:0;animation:aparece .6s 1.9s forwards}
+}
+@keyframes trazo{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:1}}
+
+@media (max-width:820px){
+  .mapa svg{right:-40vw;top:-2vh;width:170vw;opacity:.8}
+  .mapa::after{background:linear-gradient(180deg,rgba(230,235,231,0) 30%,var(--niebla) 75%)}
+  .principal-proy,.sobre{grid-template-columns:1fr}
+  .lista li{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="mapa" aria-hidden="true">
+    <svg viewBox="0 0 900 800" preserveAspectRatio="xMidYMid slice">
+      <path class="c" d="M0,49 L16,26 L27,0"/>
+<path class="c" d="M0,664 L34,693 L70,717 L106,733 L114,734 L119,730 L122,718 L123,700 L119,656 L109,620 L94,594 L84,584 L74,577 L52,569 L40,569 L26,571 L0,582"/>
+<path class="c" d="M302,798 L256,784 L132,751 L126,753 L123,758 L108,798"/>
+<path class="c" d="M0,93 L18,72 L32,51 L44,27 L53,0"/>
+<path class="c" d="M0,395 L16,372 L28,350 L35,328 L37,308 L34,288 L28,270 L16,252 L0,235"/>
+<path class="c" d="M363,798 L331,784 L240,751 L217,740 L199,728 L182,712 L169,692 L159,670 L129,592 L116,567 L102,549 L82,532 L60,521 L36,515 L0,513"/>
+<path class="c" d="M413,798 L374,779 L292,751 L260,738 L232,722 L210,704 L195,686 L181,662 L145,572 L126,534 L108,508 L69,464 L59,448 L55,434 L56,420 L80,336 L82,312 L81,288 L77,268 L70,250 L58,228 L27,182 L21,168 L19,154 L21,142 L26,128 L63,50 L79,0"/>
+<path class="c" d="M898,770 L848,798"/>
+<path class="c" d="M462,798 L441,786 L419,776 L304,738 L258,717 L236,702 L218,684 L203,664 L190,638 L152,536 L119,460 L111,428 L111,398 L120,322 L119,282 L108,238 L80,166 L75,138 L80,102 L107,0"/>
+<path class="c" d="M898,741 L797,798"/>
+<path class="i" d="M520,798 L488,782 L458,770 L328,731 L280,712 L256,697 L237,680 L220,659 L206,634 L190,596 L171,534 L154,474 L147,436 L146,402 L150,322 L148,282 L141,236 L120,156 L116,122 L117,98 L121,70 L138,0"/>
+<path class="i" d="M898,715 L878,729 L852,744 L741,798"/>
+<path class="c" d="M898,690 L876,708 L852,723 L822,739 L782,755 L732,773 L690,786 L658,792 L628,794 L604,792 L580,787 L476,756 L338,721 L310,711 L288,700 L269,688 L252,674 L238,658 L227,642 L207,600 L189,534 L176,462 L173,422 L175,338 L173,292 L168,245 L153,156 L150,114 L151,84 L156,52 L164,24 L174,0"/>
+<path class="c" d="M898,667 L878,686 L854,703 L826,718 L792,733 L750,746 L708,757 L670,762 L636,764 L604,762 L568,757 L364,715 L332,706 L304,694 L281,680 L262,664 L249,650 L237,632 L219,590 L205,534 L197,470 L196,316 L192,268 L180,164 L178,112 L183,76 L191,44 L204,19 L220,0"/>
+<path class="c" d="M898,644 L878,666 L856,684 L830,700 L800,713 L764,725 L726,734 L688,740 L650,742 L608,741 L558,735 L440,718 L380,707 L344,697 L314,685 L290,670 L270,653 L252,630 L237,602 L226,568 L219,528 L215,472 L215,338 L203,196 L201,152 L205,98 L211,74 L219,54 L228,38 L240,23 L254,10 L271,0"/>
+<path class="c" d="M898,623 L878,646 L858,665 L834,681 L808,695 L776,706 L742,715 L706,721 L668,723 L618,723 L546,717 L450,707 L392,698 L354,688 L324,676 L298,660 L278,642 L261,620 L249,594 L239,564 L234,530 L231,484 L233,366 L222,212 L221,150 L224,122 L230,96 L237,74 L248,54 L260,38 L276,24 L294,12 L318,0"/>
+<path class="i" d="M898,601 L880,625 L860,646 L838,663 L814,677 L786,689 L756,698 L724,704 L688,707 L630,707 L526,701 L454,695 L404,688 L366,679 L336,668 L310,653 L288,634 L273,614 L261,590 L253,562 L248,532 L246,492 L249,384 L238,222 L237,184 L239,150 L244,122 L252,96 L262,74 L274,56 L290,40 L308,26 L330,14 L360,0"/>
+<path class="c" d="M898,578 L882,602 L864,624 L844,643 L822,658 L798,670 L770,680 L740,687 L706,692 L668,693 L622,692 L474,685 L412,678 L374,669 L343,658 L318,643 L297,624 L284,606 L273,584 L266,560 L262,532 L261,498 L265,388 L252,220 L253,184 L256,152 L262,124 L271,100 L283,78 L297,60 L314,44 L335,30 L361,16 L398,0"/>
+<path class="c" d="M898,552 L882,580 L865,604 L847,624 L826,641 L804,654 L778,665 L750,673 L718,678 L686,679 L648,679 L474,672 L418,667 L382,659 L351,648 L326,633 L307,614 L295,598 L286,578 L280,556 L276,530 L276,500 L279,432 L279,396 L268,272 L266,228 L267,188 L272,154 L279,128 L289,104 L302,83 L318,64 L338,48 L360,34 L433,0"/>
+<path class="c" d="M898,521 L884,552 L869,578 L852,601 L833,620 L812,635 L788,648 L762,657 L732,663 L702,666 L666,666 L474,660 L426,656 L392,649 L362,639 L337,624 L318,606 L307,590 L299,572 L294,552 L291,528 L293,402 L281,280 L279,236 L281,194 L287,156 L296,130 L307,106 L322,86 L339,68 L360,52 L384,38 L468,0"/>
+<path class="c" d="M898,477 L889,510 L876,542 L860,570 L842,594 L822,613 L800,628 L774,640 L746,648 L714,653 L678,654 L574,649 L472,647 L434,644 L400,638 L372,628 L350,616 L331,598 L320,582 L313,566 L308,548 L305,526 L307,408 L294,288 L292,244 L294,200 L302,160 L311,134 L323,112 L339,92 L358,74 L378,60 L403,46 L503,0"/>
+<path class="i" d="M898,409 L886,468 L878,500 L867,530 L853,558 L834,584 L814,604 L790,620 L764,631 L730,639 L690,641 L578,636 L448,633 L414,628 L386,619 L364,607 L346,591 L336,578 L329,562 L324,544 L321,524 L321,414 L307,296 L304,252 L307,206 L316,164 L327,138 L340,116 L356,98 L376,81 L418,56 L538,0"/>
+<path class="c" d="M898,364 L887,404 L867,492 L859,518 L849,540 L834,564 L815,586 L794,603 L770,615 L734,625 L694,629 L576,622 L458,620 L426,615 L400,608 L378,597 L361,582 L346,558 L338,530 L335,416 L318,284 L317,252 L318,222 L323,194 L330,169 L340,146 L355,124 L371,106 L392,89 L428,69 L504,34 L573,0"/>
+<path class="c" d="M879,0 L898,11"/>
+<path class="c" d="M898,335 L877,396 L852,496 L838,532 L825,554 L809,574 L790,590 L768,602 L734,612 L694,616 L576,608 L466,605 L436,601 L412,594 L392,584 L376,570 L362,548 L355,522 L349,420 L330,290 L329,256 L331,226 L336,198 L344,174 L355,152 L368,133 L385,116 L406,100 L434,84 L512,49 L609,0"/>
+<path class="c" d="M857,0 L878,10 L898,22"/>
+<path class="c" d="M898,313 L869,384 L841,488 L827,524 L816,544 L801,562 L786,576 L766,588 L734,599 L694,603 L574,594 L478,590 L448,586 L426,580 L407,570 L392,556 L380,536 L373,512 L363,424 L342,296 L341,262 L343,232 L348,204 L357,180 L368,160 L382,142 L398,127 L418,112 L446,97 L524,62 L607,16 L646,0"/>
+<path class="c" d="M831,0 L868,15 L898,34"/>
+<path class="c" d="M898,293 L874,344 L859,382 L828,484 L816,516 L804,536 L792,551 L777,564 L760,575 L728,585 L688,589 L488,574 L460,569 L438,562 L420,551 L406,536 L397,518 L390,494 L360,342 L354,300 L353,266 L355,236 L362,208 L372,184 L383,166 L397,150 L413,136 L432,124 L530,78 L628,21 L660,8 L693,0"/>
+<path class="c" d="M795,0 L824,7 L852,17 L876,29 L898,45"/>
+<path class="i" d="M898,275 L849,378 L835,414 L814,482 L802,510 L792,527 L780,541 L766,553 L750,562 L718,572 L680,574 L492,555 L464,548 L444,538 L428,524 L415,504 L403,468 L377,362 L368,318 L365,280 L367,244 L376,212 L390,184 L410,160 L426,148 L446,135 L516,104 L544,89 L634,32 L664,19 L695,10 L722,6 L752,5 L782,7 L810,11 L836,19 L860,30 L880,42 L898,58"/>
+<path class="c" d="M898,257 L839,374 L824,410 L800,478 L784,510 L768,529 L749,544 L726,553 L700,558 L650,557 L520,540 L482,531 L456,516 L444,505 L434,491 L416,452 L390,366 L383,332 L379,302 L378,264 L385,230 L398,200 L418,175 L434,162 L454,150 L520,120 L548,105 L626,52 L662,32 L692,21 L726,15 L760,13 L794,17 L826,24 L854,36 L878,52 L898,71"/>
+<path class="c" d="M898,239 L828,374 L788,467 L774,494 L762,510 L746,524 L728,534 L708,539 L686,542 L658,541 L560,529 L510,518 L492,511 L476,502 L464,492 L452,479 L432,446 L410,390 L395,332 L390,290 L394,252 L405,220 L413,206 L424,193 L440,178 L459,166 L530,133 L558,117 L633,62 L666,42 L698,30 L730,24 L764,22 L798,26 L828,34 L856,47 L879,64 L898,85"/>
+<path class="c" d="M898,219 L878,264 L818,370 L766,474 L754,490 L742,502 L727,512 L710,519 L692,523 L670,524 L614,519 L544,507 L520,500 L500,491 L474,473 L453,448 L433,410 L416,364 L405,318 L404,276 L407,258 L412,240 L420,224 L430,210 L446,194 L466,180 L536,146 L566,129 L640,72 L668,54 L700,40 L732,33 L768,31 L802,35 L834,45 L860,60 L882,79 L898,103"/>
+<path class="c" d="M898,191 L888,224 L870,262 L764,445 L751,464 L738,479 L724,490 L710,497 L695,502 L678,505 L634,504 L572,495 L526,482 L498,467 L474,446 L454,418 L437,384 L422,338 L418,316 L417,294 L418,276 L422,258 L429,242 L438,226 L452,211 L468,198 L568,144 L594,125 L648,81 L676,62 L708,48 L742,41 L778,40 L812,46 L842,59 L868,78 L886,100 L898,128"/>
+<path class="i" d="M668,486 L644,487 L618,485 L588,481 L560,474 L538,467 L520,459 L503,448 L488,435 L472,417 L459,396 L447,372 L439,348 L433,324 L431,302 L433,282 L437,262 L451,236 L473,214 L494,200 L550,170 L576,154 L602,135 L656,89 L686,69 L716,56 L750,49 L784,50 L816,57 L838,67 L857,80 L872,96 L884,116 L891,138 L893,160 L891,186 L884,212 L870,244 L850,281 L766,414 L746,442 L730,460 L712,473 L692,482 L668,486"/>
+<path class="c" d="M656,468 L610,467 L562,457 L526,442 L510,431 L496,419 L482,403 L469,384 L459,364 L452,342 L448,322 L446,302 L448,284 L453,266 L466,244 L486,224 L506,211 L558,181 L584,165 L610,144 L663,98 L694,77 L724,64 L756,58 L790,60 L820,68 L840,79 L858,94 L870,110 L880,130 L884,152 L884,174 L879,198 L870,224 L855,256 L832,294 L768,387 L740,424 L722,442 L702,455 L680,464 L656,468"/>
+<path class="c" d="M650,450 L608,449 L566,440 L532,425 L504,403 L491,388 L480,372 L472,354 L466,336 L463,318 L463,302 L465,286 L470,270 L482,252 L500,234 L592,175 L616,155 L668,108 L700,86 L730,73 L760,68 L792,70 L820,78 L839,90 L854,104 L865,120 L872,140 L875,160 L874,182 L868,206 L859,230 L842,262 L816,301 L766,369 L736,405 L716,424 L696,437 L674,446 L650,450"/>
+<path class="c" d="M646,432 L610,432 L574,425 L542,411 L516,391 L495,364 L483,334 L480,318 L480,304 L483,290 L488,276 L500,258 L516,242 L600,185 L676,116 L706,95 L734,83 L762,78 L792,80 L818,89 L834,99 L848,113 L858,130 L864,148 L865,168 L863,190 L857,212 L846,236 L828,267 L802,304 L762,355 L732,388 L710,407 L690,419 L668,428 L646,432"/>
+<path class="c" d="M642,414 L610,414 L578,407 L550,395 L528,378 L510,354 L501,328 L500,302 L508,279 L519,264 L533,250 L608,195 L680,128 L710,106 L736,94 L764,89 L792,91 L816,100 L830,110 L842,124 L850,140 L855,158 L855,176 L852,196 L844,218 L833,240 L814,271 L788,305 L754,345 L726,373 L706,389 L686,401 L664,410 L642,414"/>
+<path class="i" d="M648,394 L620,396 L592,392 L567,382 L546,367 L531,348 L522,326 L522,304 L530,284 L538,272 L551,258 L618,205 L684,140 L714,117 L738,106 L764,100 L788,102 L810,110 L823,120 L833,132 L840,146 L844,162 L844,180 L840,198 L833,218 L823,238 L806,265 L784,293 L756,324 L728,351 L708,368 L688,380 L668,389 L648,394"/>
+<path class="c" d="M644,374 L620,375 L598,371 L578,362 L563,350 L552,335 L547,318 L549,300 L557,284 L574,264 L632,212 L690,152 L718,130 L742,118 L764,113 L786,115 L806,124 L816,132 L825,144 L830,158 L832,174 L830,190 L825,208 L807,244 L790,267 L768,293 L720,338 L700,352 L682,362 L663,370 L644,374"/>
+<path class="c" d="M646,350 L628,350 L612,347 L598,340 L588,331 L582,320 L580,308 L584,294 L592,280 L692,170 L722,144 L742,134 L762,129 L782,130 L798,138 L807,146 L813,156 L816,168 L817,182 L815,196 L810,212 L792,244 L758,283 L716,319 L680,340 L662,347 L646,350"/>
+<path class="c" d="M670,314 L656,316 L644,314 L635,310 L629,302 L628,294 L630,284 L646,256 L696,192 L712,175 L726,163 L742,153 L758,149 L772,149 L784,154 L791,160 L796,168 L798,178 L799,188 L793,210 L780,234 L757,260 L728,285 L698,304 L670,314"/>
+<path class="c" d="M720,250 L708,250 L703,244 L705,230 L714,213 L726,198 L740,187 L752,183 L762,185 L766,190 L767,198 L765,208 L760,218 L742,238 L720,250"/>
+      <g class="cumbre">
+        <line x1="740" y1="212" x2="740" y2="168"/>
+        <circle cx="740" cy="212" r="5"/>
+        <text x="732" y="164" text-anchor="end">Quito, 2 850 m</text>
+      </g>
+    </svg>
+  </div>
+  <div class="envoltura">
+    <h1 class="nombre"><span>Sebastián</span><span>Parra</span></h1>
+    <p class="bajada">Estudio Ingeniería de Software en la Universidad de las Américas, en Quito. Construyo aplicaciones web completas, desde la base de datos hasta la pantalla, y trabajo con datos en Power BI y Azure. Busco una pasantía o un primer puesto en desarrollo, datos o sistemas.</p>
+    <nav class="acciones" aria-label="Accesos rápidos">
+      <a class="principal" href="#proyectos">Ver proyectos</a>
+      <a href="#contacto">Escribirme</a>
+      <a href="https://github.com/SebastianPG170">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="proyectos">
+    <div class="envoltura">
+      <h2>Proyectos</h2>
+
+      <article class="principal-proy">
+        <div>
+          <h3>RuteaEC</h3>
+          <p class="estado">En desarrollo, publicada en Render</p>
+          <p>Una aplicación web que arma planes de viaje por Ecuador. Le dices cuánto tiempo tienes, tu presupuesto, cuántas personas viajan y qué te gusta, y compara ciudades de la Costa, la Sierra y la Amazonía para ordenarlas según cuánto vas a aprovechar el viaje.</p>
+          <p>Hice el backend con Express 5 y PostgreSQL en Supabase siguiendo MVC, y el panel de administración con Svelte 5. Las contraseñas se guardan con bcrypt, hay protección CSRF, cabeceras seguras con helmet y un límite de intentos de inicio de sesión.</p>
+          <p class="stack" style="margin-top:18px">Express 5, Svelte 5, PostgreSQL, Supabase, Render</p>
+          <div class="enlaces">
+            <a href="https://rutea-ec-admin.onrender.com/">Abrir la demo</a>
+            <a href="https://github.com/SebastianPG170/RuteaEC">Ver el código</a>
+          </div>
+        </div>
+        <figure class="captura">
+          <img src="https://raw.githubusercontent.com/SebastianPG170/RuteaEC/main/capturas/ciudades.png" alt="Panel de administración de RuteaEC con la lista de ciudades por región: Tena, Guayaquil, Montañita, Baños, Mindo y Quito" width="1920" height="968" loading="lazy">
+          <figcaption>Panel de administración: ciudades por región</figcaption>
+        </figure>
+      </article>
+
+      <ul class="lista">
+        <li>
+          <h3>Tasky</h3>
+          <p>Organiza los deberes de la universidad y premia la constancia: cada entrega suma experiencia, los días seguidos forman una racha y el progreso se ve en niveles. Tiene inicio de sesión, rutas protegidas y cada usuario ve solo sus tareas.</p>
+          <div class="lado"><span class="stack">Svelte, Express, SQL</span><div class="enlaces"><a href="https://github.com/SebastianPG170/Tasky">Ver el código</a></div></div>
+        </li>
+        <li>
+          <h3>Minicore de comisiones</h3>
+          <p>Calcula la comisión de cada vendedor en un rango de fechas. Cada regla de comisión es una clase intercambiable (patrón Strategy) y una fábrica elige cuál aplicar según el monto vendido. Incluye pruebas automatizadas.</p>
+          <div class="lado"><span class="stack">Node.js, Express, EJS</span><div class="enlaces"><a href="https://github.com/SebastianPG170/minicore-comisiones">Ver el código</a></div></div>
+        </li>
+        <li>
+          <h3>Validación SRI y ANT</h3>
+          <p>Diseño de una arquitectura de microservicios para validar datos con el SRI y la ANT: un API Gateway como puerta de entrada, caché en Redis para no repetir consultas y Circuit Breaker para que una caída externa no tumbe todo el sistema.</p>
+          <div class="lado"><span class="stack">Microservicios, Redis, modelo C4</span><div class="enlaces"><a href="https://github.com/SebastianPG170/sistema-validacion-sri-ant">Ver el diseño</a></div></div>
+        </li>
+        <li>
+          <h3>labp</h3>
+          <p>Proyecto en Java con integración continua: cada vez que subo un cambio, GitHub Actions compila y ejecuta las pruebas, así los errores aparecen antes de llegar a alguien.</p>
+          <div class="lado"><span class="stack">Java, Maven, GitHub Actions</span><div class="enlaces"><a href="https://github.com/SebastianPG170/labp">Ver el código</a></div></div>
+        </li>
+        <li>
+          <h3>Echoes of Parry</h3>
+          <p>Un videojuego que hice de principio a fin en Unity, desde la programación de las mecánicas hasta su publicación. Se puede descargar y jugar gratis.</p>
+          <div class="lado"><span class="stack">Unity, C#</span><div class="enlaces"><a href="https://hocks-17.itch.io/echoes-of-parry-022">Jugar en itch.io</a></div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sobre-mi" style="padding-top:0">
+    <div class="envoltura sobre">
+      <div>
+        <h2>Sobre mí</h2>
+        <p>Estoy en séptimo semestre de nueve. En la universidad he pasado por desarrollo web, sistemas distribuidos, inteligencia de negocios y gestión de TI, y me gusta llevar los proyectos hasta el final: que estén publicados, documentados y que otra persona pueda usarlos.</p>
+        <p>Con datos he construido un data warehouse con su tablero en Power BI y un pipeline en Azure para limpiar y cargar información. Hablo inglés a nivel B2. Fuera de la pantalla, juego fútbol.</p>
+      </div>
+      <dl class="herr">
+        <dt>Lenguajes</dt><dd>JavaScript, Java, C#, Python, SQL</dd>
+        <dt>Web</dt><dd>Node.js, Express, Svelte, React, HTML, CSS y Sass</dd>
+        <dt>Datos</dt><dd>PostgreSQL, Supabase, MySQL, SQL Server, Power BI, Excel</dd>
+        <dt>Nube y herramientas</dt><dd>Azure, Render, GitHub Actions, Git, Postman, Maven, Unity</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="envoltura">
+      <h2>Hablemos</h2>
+      <a class="correo" href="mailto:juansep254@gmail.com">juansep254@gmail.com</a>
+      <div class="otros">
+        <a href="https://www.linkedin.com/in/juan-parra-9b6b87275/">LinkedIn</a>
+        <a href="https://github.com/SebastianPG170">GitHub</a>
+        <a href="https://hocks-17.itch.io">itch.io</a>
+      </div>
+      <p class="nota">Quito, Ecuador. Disponible por las mañanas, de lunes a viernes.</p>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
